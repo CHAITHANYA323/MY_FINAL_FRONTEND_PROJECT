@@ -1,0 +1,98 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "teja",
+      "email": "teja@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "NJYIbI0Ysq0",
+      "name": "sai",
+      "email": "sai@gmail.com",
+      "password": "sai@gmail.com"
+    },
+    {
+      "id": "MUXGF5-ZmJQ",
+      "name": "raju",
+      "email": "raju@gmail.com",
+      "password": "raju@123"
+    },
+    {
+      "name": "sai",
+      "email": "sai@gmail.com",
+      "password": "sai@123",
+      "id": "NS4LbGjYQ60"
+    }
+  ],
+  "products": [
+    {
+      "id": "2",
+      "name": "German Machinery",
+      "country": "Germany",
+      "category": "Industrial",
+      "budget": "High",
+      "price": 150000,
+      "supplier": "Berlin Machines",
+      "description": "Industrial machinery from Germany.",
+      "image": "https://picsum.photos/400/250?3"
+    },
+    {
+      "id": "4",
+      "name": "Dubai Gold Jewelry",
+      "country": "UAE",
+      "category": "Jewelry",
+      "budget": "High",
+      "price": 50000,
+      "supplier": "Dubai Gold Souk",
+      "description": "High-quality gold jewelry from Dubai.",
+      "image": "https://picsum.photos/400/250?5"
+    },
+    {
+      "id": "5",
+      "name": "UAE Perfumes",
+      "country": "UAE",
+      "category": "Cosmetics",
+      "budget": "Medium",
+      "price": 3500,
+      "supplier": "Arabian Fragrances",
+      "description": "Luxury perfumes imported from UAE.",
+      "image": "https://picsum.photos/400/250?6"
+    },
+    {
+      "id": "6",
+      "name": "Australian Wool",
+      "country": "Australia",
+      "category": "Textiles",
+      "budget": "Medium",
+      "price": 3500,
+      "supplier": "Sydney Wool Exports",
+      "description": "Premium quality wool imported from Australia.",
+      "image": "https://picsum.photos/400/250?7"
+    },
+    {
+      "id": "7",
+      "name": "Australian Almonds",
+      "country": "Australia",
+      "category": "Food",
+      "budget": "Low",
+      "price": 1800,
+      "supplier": "Queensland Farms",
+      "description": "Fresh and nutritious almonds from Australia.",
+      "image": "https://picsum.photos/400/250?8"
+    },
+    {
+      "id": "9",
+      "name": "Iranian Pistachios",
+      "country": "Iran",
+      "category": "Food",
+      "budget": "Low",
+      "price": 2200,
+      "supplier": "Persian Nuts Ltd",
+      "description": "High-quality pistachios imported from Iran.",
+      "image": "https://picsum.photos/400/250?10"
+    }
+  ],
+  "reviews": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
