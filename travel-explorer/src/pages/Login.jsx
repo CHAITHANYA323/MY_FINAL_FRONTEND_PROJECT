@@ -1,82 +1,78 @@
 import { useState } from "react";
 import api from "../services/api";
-import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 function Login() {
-const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
+  async function handleSubmit(e) {
+    e.preventDefault();
 
-async function handleSubmit(e) {
-e.preventDefault();
+    try {
+      const response = await api.get("/users", {
+        params: {
+          email: email.trim().toLowerCase(),
+          password,
+        },
+      });
 
-try {
-  const response = await api.get("/users", {
-    params: {
-      email: email.trim().toLowerCase(),
-      password,
-    },
-  });
+      if (response.data.length > 0) {
+        localStorage.setItem(
+          "user",
+          JSON.stringify(response.data[0])
+        );
 
-  if (response.data.length > 0) {
-    localStorage.setItem(
-      "user",
-      JSON.stringify(response.data[0])
-    );
+        toast.success("Login Successful");
 
-    toast.success("Login Successful");
-
-
-   setTimeout(() => {
-  window.location.href = "/products";
-}, 1000);
-
-
-  } else {
-    toast.error("Invalid Credentials");
+        setTimeout(() => {
+          window.location.href = "/products";
+        }, 1000);
+      } else {
+        toast.error("Invalid Credentials");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("Login Failed");
+    }
   }
-} catch (error) {
-  console.error(error);
-  toast.error("Login Failed");
-}
 
-}
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2>Login</h2>
 
-return (
-<div className="auth-container">
-<div className="auth-card">
-<h2>Login</h2>
+        <p className="subtitle">
+          Welcome back! Please login to continue
+        </p>
 
-    <form onSubmit={handleSubmit}>
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        required
-      />
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        required
-      />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-      <button
-        type="submit"
-        className="submit-btn"
-      >
-        Login
-      </button>
-    </form>
-  </div>
-</div>
-
-);
+          <button
+            type="submit"
+            className="submit-btn"
+          >
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  );
 }
 
 export default Login;

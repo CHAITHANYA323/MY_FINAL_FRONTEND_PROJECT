@@ -5,9 +5,17 @@ function Home() {
     <div className="home">
       {!isLoggedIn ? (
         <div className="welcome-section">
-          <h1>Welcome to 🌎 Import World Hub</h1>
+          <img
+            src="https://img.magnific.com/free-vector/3d-earth-graphic-symbolizing-global-trade-illustration_456031-131.jpg?semt=ais_hybrid&w=740&q=80"
+            alt="Import World Hub"
+            className="welcome-logo"
+          />
+
+          <h1>Welcome to Import World Hub</h1>
+
           <p>
-            Discover products imported from different countries around the world.
+            Discover products imported from different
+            countries around the world.
           </p>
         </div>
       ) : (

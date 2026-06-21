@@ -19,91 +19,34 @@ function Register() {
     });
   }
 
-//   async function handleSubmit(e) {
-//     e.preventDefault();
+  async function handleSubmit(e) {
+    e.preventDefault();
 
-//     try {
-//       // await api.post("/users", user);
+    try {
+      await api.post("/users", user);
 
-//       // // Success Message
-//       // toast.success("Registration Successful");
+      toast.success("Registration Successful");
 
-//       // setTimeout(() => {
-//       //   navigate("/login");
-//       // }, 1000);
-//       const response = await api.post("/users", user);
+      setTimeout(() => {
+        navigate("/login", {
+          replace: true,
+        });
+      }, 1000);
 
-// // Auto Login
-// localStorage.setItem(
-//   "user",
-//   JSON.stringify(response.data)
-// );
-
-// toast.success("Registration Successful");
-
-// setTimeout(() => {
-//   navigate("/dashboard", {
-//     replace: true,
-//   });
-// }, 1000);
-
-
-//     } catch (error) {
-//       console.log(error);
-
-//       // Error Message
-//       toast.error("❌ Registration Failed");
-//     }
-//   }
-
-// async function handleSubmit(e) {
-//   e.preventDefault();
-
-//   try {
-//     const response = await api.post("/users", user);
-
-//     localStorage.setItem(
-//       "user",
-//       JSON.stringify(response.data)
-//     );
-
-//     toast.success("Registration Successful");
-
-//     setTimeout(() => {
-//       navigate("/dashboard", {
-//         replace: true,
-//       });
-//     }, 1000);
-
-//   } catch (error) {
-//     console.log(error);
-//     toast.error("❌ Registration Failed");
-//   }
-// }
-    async function handleSubmit(e) {
-  e.preventDefault();
-
-  try {
-    await api.post("/users", user);
-
-    toast.success("Registration Successful");
-
-    setTimeout(() => {
-      navigate("/login", {
-        replace: true,
-      });
-    }, 1000);
-
-  } catch (error) {
-    console.log(error);
-    toast.error("❌ Registration Failed");
+    } catch (error) {
+      console.log(error);
+      toast.error("Registration Failed");
+    }
   }
-}
 
   return (
     <div className="auth-container">
       <div className="auth-card">
         <h2>Register</h2>
+
+        <p className="subtitle">
+          Create your account to continue
+        </p>
 
         <form onSubmit={handleSubmit}>
           <input
@@ -142,4 +85,4 @@ function Register() {
   );
 }
 
-export default Register;
+export default Register;  
