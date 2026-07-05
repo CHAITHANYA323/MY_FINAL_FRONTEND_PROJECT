@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { toast } from "react-toastify";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -23,10 +26,13 @@ function Login() {
           JSON.stringify(response.data[0])
         );
 
+        // Navbar/App update immediately
+        window.dispatchEvent(new Event("userChanged"));
+
         toast.success("Login Successful");
 
         setTimeout(() => {
-          window.location.href = "/products";
+          navigate("/products");
         }, 1000);
       } else {
         toast.error("Invalid Credentials");

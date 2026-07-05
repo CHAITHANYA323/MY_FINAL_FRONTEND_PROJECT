@@ -3,22 +3,20 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 function Logout() {
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
-useEffect(() => {
-localStorage.removeItem("user");
+  useEffect(() => {
+    localStorage.removeItem("user");
 
-toast.success("Logout Successful");
+    // Notify App/Navbar immediately
+    window.dispatchEvent(new Event("userChanged"));
 
-navigate("/login", { replace: true });
+    toast.success("Logout Successful");
 
- setTimeout(() => {
-   window.location.reload();
- }, 100);
+    navigate("/login", { replace: true });
+  }, [navigate]);
 
-}, [navigate]);
-
-return null;
+  return null;
 }
 
 export default Logout;

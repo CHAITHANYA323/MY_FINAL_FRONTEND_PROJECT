@@ -11,23 +11,13 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 
-function Navbar({ darkMode, setDarkMode }) {
+function Navbar({ darkMode, setDarkMode, user }) {
   const favorites = useSelector(
     (state) => state.favorites
   );
 
-  let user = null;
-
-  try {
-    const storedUser = localStorage.getItem("user");
-    user = storedUser ? JSON.parse(storedUser) : null;
-  } catch (error) {
-    user = null;
-  }
-
   return (
     <nav>
-      {/* Home */}
       <Link to="/">
         <FaHome className="nav-icon home-icon" />
         Home
@@ -35,13 +25,11 @@ function Navbar({ darkMode, setDarkMode }) {
 
       {!user ? (
         <>
-          {/* Register */}
           <Link to="/register">
             <FaUserPlus className="nav-icon register-icon" />
             Register
           </Link>
 
-          {/* Login */}
           <Link to="/login">
             <FaSignInAlt className="nav-icon login-icon" />
             Login
@@ -49,24 +37,21 @@ function Navbar({ darkMode, setDarkMode }) {
         </>
       ) : (
         <>
-          {/* Products */}
           <Link to="/products">
             <FaBoxOpen className="nav-icon products-icon" />
             Products
           </Link>
 
-          {/* Favorites */}
           <Link to="/favorites">
             <FaHeart className="nav-icon favorite-icon" />
             Favorites ({favorites.length})
           </Link>
 
-          {/* User Profile */}
           <span className="user-name">
             <span className="user-icon">
               <img
                 src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
-                alt="Import World Hub"
+                alt="Profile"
                 className="profile-globe"
               />
             </span>
@@ -77,13 +62,11 @@ function Navbar({ darkMode, setDarkMode }) {
             </span>
           </span>
 
-          {/* Dashboard */}
           <Link to="/dashboard">
             <FaTachometerAlt className="nav-icon dashboard-icon" />
             Dashboard
           </Link>
 
-          {/* Logout */}
           <Link to="/logout">
             <FaSignOutAlt className="nav-icon logout-icon" />
             Logout
@@ -91,7 +74,6 @@ function Navbar({ darkMode, setDarkMode }) {
         </>
       )}
 
-      {/* Dark Mode */}
       <button
         className="theme-toggle"
         onClick={() => setDarkMode(!darkMode)}
